@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeatMovo — онлайн-анализатор битов и маркеры для After Effects</title>
+<meta name="description" content="BeatMovo помогает находить ритм в музыке, редактировать маркеры на waveform и экспортировать их в Adobe After Effects. Анализ аудио прямо в браузере.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#080b14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="BeatMovo — Move with every beat">
+<meta property="og:description" content="Найди биты, поправь маркеры и перенеси разметку в After Effects. Аудио обрабатывается в браузере.">
+<meta property="og:site_name" content="BeatMovo">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"BeatMovo",
+  "applicationCategory":"MultimediaApplication",
+  "operatingSystem":"Any",
+  "browserRequirements":"A modern browser with Web Audio API support",
+  "description":"Browser-based beat analysis and editable marker export for Adobe After Effects.",
+  "featureList":["Audio beat and tempo estimation","Waveform marker editing","Tap tempo and manual BPM grid","Adobe After Effects JSX marker export"],
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free beta"}
+}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#080b14;--panel:#101827;--panel2:#0c1421;--line:#263750;--muted:#99a9c0;--text:#f4f7fc;--blue:#88b9ff;--violet:#b6a5ff;--mint:#7de3cc;--yellow:#ffd27b;--danger:#ff9c9c;--radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(900px 500px at 50% -230px,#2b4673 0%,transparent 72%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}.shell{max-width:1160px;margin:auto;padding:22px 22px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:54px}.brand{font-weight:950;letter-spacing:1.5px;font-size:22px}.brand span{background:linear-gradient(100deg,var(--blue),var(--violet),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}.nav{display:flex;gap:22px;color:var(--muted);font-size:13px}.nav a:hover{color:white}.beta{font-size:10px;letter-spacing:1.2px;border:1px solid #40536f;border-radius:99px;padding:6px 10px;color:#c4d4e9;background:#111d2d}
+.hero{text-align:center;max-width:820px;margin:0 auto 34px}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--mint);font-weight:850}.hero h1{font-size:clamp(38px,7vw,70px);line-height:1.02;letter-spacing:-2.5px;margin:15px 0}.hero h1 span{background:linear-gradient(100deg,#8fc3ff,#b8a8ff 55%,#7de3cc);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:16px;max-width:670px;margin:0 auto}.actions{display:flex;justify-content:center;gap:11px;flex-wrap:wrap;margin-top:24px}.button,.link-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(105deg,#91c2ff,#b7a8ff);color:#091321;font-weight:850;cursor:pointer;transition:.16s}.button:hover,.link-button:hover{filter:brightness(1.08);transform:translateY(-1px)}.button:disabled{opacity:.42;cursor:not-allowed;transform:none}.button.alt,.link-button.alt{background:#1b2a40;color:#edf4ff;border:1px solid #39516f}.button.ghost{background:transparent;color:#d4e2f5;border:1px solid #40536e}.micro{font-size:11px;color:#8295b1;margin-top:15px}
+.panel{background:linear-gradient(150deg,#142139,#0e1726);border:1px solid #2d405e;border-radius:22px;padding:21px;box-shadow:0 25px 80px #0006}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-head h2{font-size:18px;margin:0}.privacy-pill{font-size:10px;color:var(--mint);background:#102923;border:1px solid #2c665d;border-radius:99px;padding:6px 9px;white-space:nowrap}.drop{display:block;text-align:center;border:1.5px dashed #5a75a0;border-radius:16px;padding:35px 14px;background:linear-gradient(120deg,#0c1728,#111f34);cursor:pointer;transition:.18s}.drop:hover,.drop.drag{border-color:var(--blue);background:#152743}.drop .symbol{font-size:31px;color:var(--blue)}.drop strong{display:block;font-size:17px;margin:6px}.muted{color:var(--muted)}.small{font-size:12px}.hidden{display:none!important}.filebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 9px}.filename{font-weight:750;overflow-wrap:anywhere}.audio{width:100%;height:42px;margin:4px 0 10px;filter:invert(.88) hue-rotate(180deg)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.stat{background:#0b1422;border:1px solid var(--line);border-radius:12px;padding:11px 13px}.stat label{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}.stat strong{font-size:23px;font-variant-numeric:tabular-nums}
+.wavebox{background:#09111e;border:1px solid var(--line);border-radius:14px;padding:12px}.wavehead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-bottom:8px}.wave-scroll{height:162px;overflow-x:auto;overflow-y:hidden;border-radius:8px;touch-action:pan-x}.wave-scroll::-webkit-scrollbar{height:8px}.wave-scroll::-webkit-scrollbar-thumb{background:#344b6b;border-radius:8px}.canvas-wrap{height:145px;position:relative}.canvas-wrap canvas{height:145px;display:block;touch-action:pan-y;cursor:crosshair}.zoomline{display:flex;align-items:center;gap:9px;margin-top:9px;color:var(--muted);font-size:11px}.zoomline input{flex:1;min-width:80px;accent-color:var(--blue)}
+.control-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;margin-top:13px}.control-card{background:#0c1524;border:1px solid var(--line);border-radius:13px;padding:13px}.control-card h3{font-size:12px;color:#dbe7f6;margin:0 0 10px}.control-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.control-row label{font-size:11px;color:var(--muted)}.field{min-width:0;background:#09111e;color:var(--text);border:1px solid #3a506e;border-radius:9px;padding:9px 10px;outline:none}.field:focus{border-color:var(--blue);box-shadow:0 0 0 2px #83b7ff20}.field.number{width:94px}.field.select{min-width:145px}.tap-display{color:var(--mint);font-size:11px;min-height:18px;margin-top:7px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.toolbar .button{font-size:12px;padding:10px 13px}.status{min-height:23px;color:var(--mint);font-size:12px;margin-top:11px}.helper{font-size:11px;color:#8194b0;margin-top:8px}.tool-note{padding:11px 13px;border:1px solid #344864;background:#142238;border-radius:11px;color:#c1d0e4;font-size:11px;margin-top:12px}.tool-note strong{color:#eef5ff}
+.section{margin-top:66px}.section-head{text-align:center;max-width:720px;margin:0 auto 23px}.section-head h2{font-size:clamp(26px,4vw,38px);line-height:1.12;letter-spacing:-.9px;margin:8px 0}.section-head p{color:var(--muted);margin:0}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step,.feature,.instruction,.faq details{background:linear-gradient(145deg,#121e31,#0d1625);border:1px solid var(--line);border-radius:15px;padding:16px}.step-number{display:grid;place-items:center;width:31px;height:31px;background:#203653;color:var(--blue);font-weight:900;border-radius:9px;margin-bottom:10px}.step h3,.feature h3,.instruction h3{font-size:14px;margin:0 0 6px}.step p,.feature p,.instruction p{color:var(--muted);font-size:12px;margin:0}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feature-icon{font-size:21px;color:var(--blue);margin-bottom:7px}.instruction{max-width:850px;margin:0 auto}.instruction ol{padding-left:20px;margin:9px 0;color:var(--muted);font-size:13px}.instruction li{padding:4px 0}.instruction kbd{background:#1c2b40;border:1px solid #425777;border-radius:5px;padding:2px 6px;color:#e6efff;font-size:11px}.note{background:#1b2534;border:1px solid #43536b;border-radius:10px;padding:11px 13px;color:#c7d4e6;font-size:11px;margin-top:12px}
+.ae-platform{display:inline-flex;align-items:center;gap:7px;border:1px solid #3d5d82;background:#12243a;color:#cde1ff;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:800;margin-bottom:13px}.ae-steps{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:14px}.ae-step{background:#0c1626;border:1px solid #2d405e;border-radius:12px;padding:14px}.ae-step h4{font-size:13px;margin:0 0 7px;color:#edf4ff}.ae-step p,.ae-step li{color:var(--muted);font-size:12px}.ae-step p{margin:0}.ae-step ol{padding-left:18px;margin:7px 0 0}.ae-step li{padding:3px 0}.ae-step kbd{background:#1c2b40;border:1px solid #425777;border-radius:5px;padding:2px 6px;color:#e6efff;font-size:11px}.note.warn{border-color:#7a5c36;background:#2a2117;color:#f0d7b0}.ae-trouble{margin-top:14px;padding:15px;border:1px solid #5d4d3b;background:#211d19;border-radius:13px}.ae-trouble h4{margin:0 0 7px;color:#ffe0ae;font-size:14px}.ae-trouble ol{padding-left:19px;margin:8px 0;color:#d7c9b6;font-size:12px}.ae-trouble li{padding:3px 0}.ae-result{margin-top:13px;border:1px solid #2d665d;background:#102721;border-radius:12px;padding:12px;color:#c4f1e4;font-size:12px}.faq{max-width:850px;margin:auto}.faq details{margin:9px 0;padding:13px 15px}.faq summary{font-weight:760;cursor:pointer}.faq p{color:var(--muted);font-size:12px;margin:8px 0 0}.seo-copy{max-width:850px;margin:auto;color:var(--muted);font-size:13px}.seo-copy h3{color:#eaf1fb;font-size:16px;margin:22px 0 7px}.seo-copy p{margin:7px 0}.footer{border-top:1px solid #1d2b40;margin-top:55px;padding-top:20px;text-align:center;color:#8192ab;font-size:11px}.footer strong{color:#d9e6f8}.footer-links{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;margin:8px 0}
+@media(max-width:850px){.steps{grid-template-columns:repeat(2,1fr)}.control-grid{grid-template-columns:1fr}.nav{gap:12px}}@media(max-width:600px){.shell{padding:15px 12px 46px}.top{margin-bottom:35px;flex-wrap:wrap}.nav{order:3;width:100%;justify-content:space-between;font-size:12px}.hero h1{letter-spacing:-1.5px}.hero p{font-size:14px}.panel{padding:13px}.stats{gap:6px}.stat{padding:9px}.stat strong{font-size:19px}.steps,.feature-grid{grid-template-columns:1fr}.section{margin-top:49px}.panel-head{align-items:flex-start}.privacy-pill{white-space:normal}.toolbar .button{flex:1}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top" id="top">
+  <a class="brand" href="#top" aria-label="BeatMovo home">BEAT<span>MOVO</span></a>
+  <nav class="nav" aria-label="Основная навигация"><a href="#editor">Редактор</a><a href="#guide">Как пользоваться</a><a href="#ae">After Effects</a><a href="#faq">FAQ</a></nav>
+  <span class="beta">BETA · 0.6</span>
+</header>
+<section class="hero">
+  <div class="eyebrow">AUDIO → BEATS → EDIT</div>
+  <h1>Move with<br><span>every beat.</span></h1>
+  <p><b>BeatMovo</b> находит ритмическую сетку в музыке, показывает её на waveform и помогает подготовить маркеры для Adobe After Effects. Ты управляешь разметкой — программа помогает начать быстрее.</p>
+  <div class="actions"><a class="link-button" href="#editor">Открыть редактор <span aria-hidden="true">→</span></a><a class="link-button alt" href="#guide">Посмотреть обучение</a></div>
+  <div class="micro">Работает в браузере · Без регистрации · Аудио остаётся на устройстве</div>
+</section>
+<main class="panel" id="editor">
+  <div class="panel-head"><h2>BeatMovo Studio</h2><span class="privacy-pill">● ЛОКАЛЬНАЯ ОБРАБОТКА АУДИО</span></div>
+  <label class="drop" id="drop" for="audioFile"><input id="audioFile" type="file" accept="audio/*" hidden><div class="symbol">♫</div><strong>Перетащи музыку сюда</strong><span class="small muted">или нажми, чтобы выбрать MP3, WAV, M4A и другой поддерживаемый браузером аудиофайл</span></label>
+  <section id="workspace" class="hidden">
+    <div class="filebar"><div><div class="small muted">ТЕКУЩИЙ ТРЕК</div><div class="filename" id="fileName">—</div></div><button class="button alt" id="changeFile" type="button">Заменить трек</button></div>
+    <audio class="audio" id="player" controls preload="metadata"></audio>
+    <div class="stats">
+      <div class="stat"><label>Длительность</label><strong id="duration">—</strong></div>
+      <div class="stat"><label>Маркеры</label><strong id="markerCount">0</strong></div>
+      <div class="stat"><label>Темп</label><strong id="bpmReadout">— BPM</strong></div>
+    </div>
+    <div class="wavebox">
+      <div class="wavehead"><span>WAVEFORM · BEAT MARKERS</span><span>Клик — добавить · Потяни линию — переместить</span></div>
+      <div class="wave-scroll" id="waveScroll"><div class="canvas-wrap"><canvas id="wave"></canvas></div></div>
+      <div class="zoomline"><span>Зум</span><input id="zoom" type="range" min="1" max="4" step="1" value="1" aria-label="Масштаб waveform"><span id="zoomLabel">1×</span><span>Прокручивай волну по горизонтали</span></div>
+    </div>
+    <div class="control-grid">
+      <div class="control-card">
+        <h3>ТЕМП И АВТОАНАЛИЗ</h3>
+        <div class="control-row"><button class="button" id="analyze" type="button">Определить биты</button><label for="bpmInput">BPM</label><input class="field number" id="bpmInput" type="number" min="50" max="220" step="0.1" placeholder="120"><button class="button alt" id="applyBpm" type="button">Создать сетку</button></div>
+        <div class="control-row" style="margin-top:8px"><button class="button ghost" id="halfBpm" type="button">½ BPM</button><button class="button ghost" id="doubleBpm" type="button">×2 BPM</button><label for="density">Плотность</label><select class="field select" id="density"><option value="1">Каждый бит</option><option value="2" selected>Через один бит</option><option value="4">Каждый такт (4 бита)</option></select></div>
+        <div class="helper">Автоанализ даёт оценку темпа. Если BPM определён неверно, поправь число вручную или используй Tap Tempo.</div>
+      </div>
+      <div class="control-card">
+        <h3>TAP TEMPO · ПОЙМАЙ РИТМ</h3>
+        <div class="control-row"><button class="button alt" id="tap" type="button">Tap — нажимай в ритм</button><button class="button ghost" id="resetTap" type="button">Сбросить</button></div>
+        <div class="tap-display" id="tapInfo">Нажми 4–8 раз в ритм трека — BeatMovo рассчитает BPM.</div>
+        <div class="control-row" style="margin-top:11px"><label for="shiftMs">Сдвиг всех маркеров, мс</label><input class="field number" id="shiftMs" type="number" value="0" step="10"><button class="button ghost" id="shiftMarkers" type="button">Применить сдвиг</button></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <button class="button alt" id="addMarker" type="button">+ Маркер на позиции плеера</button>
+      <button class="button alt" id="deleteMarker" type="button">Удалить выбранный</button>
+      <button class="button alt" id="clearMarkers" type="button">Очистить все</button>
+      <button class="button alt" id="saveProject" type="button">Сохранить проект JSON</button>
+      <button class="button alt" id="loadProjectBtn" type="button">Загрузить проект JSON</button>
+      <input id="projectFile" type="file" accept=".json,application/json" hidden>
+      <button class="button" id="exportAE" type="button" disabled>Экспорт для After Effects (.jsx)</button>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite">Сначала загрузи аудиофайл.</div>
+    <div class="tool-note"><strong>Ориентир по количеству:</strong> при 120 BPM трек длиной 30 секунд содержит примерно 60 четвертных битов. Режим «через один бит» даст около 30 маркеров. Число зависит от длительности, темпа и выбранной плотности — BeatMovo не обрезает маркеры случайным лимитом.</div>
+  </section>
+</main>
+<section class="section" id="guide">
+  <div class="section-head"><div class="eyebrow">QUICK START</div><h2>От музыки до маркеров за четыре шага</h2><p>Небольшое обучение прямо на странице. Можно пользоваться даже без опыта работы с аудиоанализаторами.</p></div>
+  <div class="steps">
+    <article class="step"><div class="step-number">01</div><h3>Загрузи трек</h3><p>Перетащи MP3, WAV или другой аудиофайл в редактор. Файл считывается браузером и не отправляется на сервер.</p></article>
+    <article class="step"><div class="step-number">02</div><h3>Найди ритм</h3><p>Нажми «Определить биты». Или введи BPM вручную / нажми Tap Tempo в такт музыке и создай сетку.</p></article>
+    <article class="step"><div class="step-number">03</div><h3>Проверь маркеры</h3><p>Увеличь waveform, нажми на пустое место, чтобы добавить маркер, перетащи линию или удали лишнее. Можно сдвинуть всю разметку.</p></article>
+    <article class="step"><div class="step-number">04</div><h3>Экспортируй в AE</h3><p>Нажми экспорт JSX и запусти скрипт внутри After Effects. Маркеры появятся в активной композиции.</p></article>
+  </div>
+</section>
+<section class="section">
+  <div class="section-head"><div class="eyebrow">MADE FOR VIDEO EDITORS</div><h2>Инструменты, которые дают контроль</h2><p>Автоматизация помогает с первой разметкой, а финальное решение остаётся за монтажёром.</p></div>
+  <div class="feature-grid">
+    <article class="feature"><div class="feature-icon">◉</div><h3>Оценка BPM и ритма</h3><p>Автоматический анализ предлагает темп и ритмическую сетку. Сложные треки могут потребовать ручной коррекции.</p></article>
+    <article class="feature"><div class="feature-icon">⌁</div><h3>Точная ручная настройка</h3><p>Добавляй, двигай, удаляй маркеры, увеличивай waveform и корректируй всю сетку небольшим сдвигом.</p></article>
+    <article class="feature"><div class="feature-icon">↗</div><h3>Передача в After Effects</h3><p>Экспортируй JSX-скрипт, который создаёт маркеры композиции в открытом проекте After Effects.</p></article>
+  </div>
+</section>
+<section class="section" id="ae">
+  <div class="section-head"><div class="eyebrow">AFTER EFFECTS WORKFLOW · WINDOWS</div><h2>Как перенести маркеры в After Effects</h2><p>Подробная инструкция для Windows 10 и 11. JSX нужно запускать из самого After Effects — не двойным щелчком по файлу.</p></div>
+  <div class="instruction">
+    <div class="ae-platform">▣ WINDOWS 10 / 11 · ADOBE AFTER EFFECTS</div>
+    <h3>Перед запуском</h3>
+    <p>Сначала закончи разметку музыки в BeatMovo и нажми <b>«Экспорт для After Effects (.jsx)»</b>. Браузер скачает файл <b>BeatMovo_Markers.jsx</b>. Обычно он находится в папке «Загрузки».</p>
+    <div class="ae-steps">
+      <article class="ae-step"><h4>01 · Открой проект</h4><ol><li>Запусти Adobe After Effects.</li><li>Открой нужный проект.</li><li>Убедись, что проект полностью загрузился.</li></ol></article>
+      <article class="ae-step"><h4>02 · Открой композицию</h4><ol><li>Найди нужную композицию в панели <b>Project</b>.</li><li><b>Дважды щёлкни по её названию</b>, а не просто выдели один раз.</li><li>Проверь, что композиция открылась в окне просмотра и появилась её вкладка Timeline.</li></ol></article>
+      <article class="ae-step"><h4>03 · Сделай композицию активной</h4><ol><li>Найди нижнюю панель <b>Timeline</b> с дорожками слоёв.</li><li>Щёлкни мышью внутри Timeline нужной композиции.</li><li>Убедись, что активна именно нужная композиция, а не окно Footage или другая панель.</li></ol></article>
+      <article class="ae-step"><h4>04 · Запусти JSX</h4><ol><li>В верхнем меню нажми <kbd>File</kbd> → <kbd>Scripts</kbd> → <kbd>Run Script File…</kbd>.</li><li>Открой папку «Загрузки».</li><li>Выбери <b>BeatMovo_Markers.jsx</b> и нажми «Открыть».</li></ol></article>
+    </div>
+    <div class="ae-result"><b>Готово!</b> BeatMovo добавит Composition Markers в активную композицию. Ищи их на верхней линейке таймлайна композиции. Это маркеры композиции, а не отдельного слоя.</div>
+    <div class="note warn"><b>Важно для Windows:</b> не открывай JSX двойным щелчком и не пытайся назначить ему приложение. Если Windows спрашивает, чем открыть файл, закрой это окно. Запускай JSX только через <b>File → Scripts → Run Script File…</b> внутри After Effects.</div>
+    <div class="ae-trouble"><h4>Если пишет «Сначала открой композицию», хотя она уже открыта</h4>
+      <p>After Effects может видеть активной не композицию, а другую панель. Сделай именно так:</p>
+      <ol><li>В панели <b>Project</b> ещё раз дважды щёлкни по названию нужной композиции.</li><li>Убедись, что открылось окно Composition и внизу появилась вкладка Timeline с названием этой композиции.</li><li>Щёлкни прямо внутри панели <b>Timeline</b> — например, по строке слоя или свободному месту таймлайна.</li><li>Не переключая композицию, снова выбери <b>File → Scripts → Run Script File…</b> и запусти JSX.</li></ol>
+      <p>Одного выделения композиции в панели Project может быть недостаточно: важно активировать её Timeline. Если сообщение осталось, проверь, что открыт именно проект After Effects и выбрана композиция, а не исходный аудио- или видеофайл.</p>
+    </div>
+    <div class="note"><b>Если файл не видно в окне выбора:</b> в Проводнике Windows включи отображение расширений файлов (Вид → Показать → Расширения имён файлов) и проверь, что имя заканчивается на <b>.jsx</b>, а не на <b>.jsx.txt</b>.</div>
+    <div class="note"><b>Если возникла другая ошибка:</b> сохрани её полный текст, сделай скриншот и укажи версию After Effects. Не запускай скрипт много раз подряд без проверки: каждый запуск добавляет маркеры повторно. При необходимости можно отменить последнее действие сочетанием Ctrl+Z.</div>
+    <div class="note"><b>Почему JSX, а не FFX?</b> JSX создаёт маркеры композиции в нужных временных точках. FFX предназначен для пресетов эффектов и анимации, а не для передачи произвольной разметки таймлайна.</div>
+  </div>
+</section>
+<section class="section" id="faq">
+  <div class="section-head"><div class="eyebrow">FAQ</div><h2>Частые вопросы</h2></div>
+  <div class="faq">
+    <details><summary>Моя музыка загружается на сервер?</summary><p>Нет. В этой версии браузер декодирует аудио локально. BeatMovo не отправляет выбранный трек на сервер и не хранит его в облаке.</p></details>
+    <details><summary>Почему автоанализ может ошибаться?</summary><p>Алгоритм оценивает ритм по изменению энергии аудиосигнала. Синкопы, смена темпа, тихие удары, плотный бас и сложные аранжировки могут давать неточную сетку. Прослушай результат и подправь маркеры вручную.</p></details>
+    <details><summary>Почему у меня получилось 100 маркеров, а ожидал 40?</summary><p>Количество зависит от длительности трека, BPM и плотности. Попробуй «Через один бит» или «Каждый такт». Для ориентира: 60 секунд при 120 BPM — это примерно 120 четвертных долей.</p></details>
+    <details><summary>Можно ли сохранить разметку и продолжить позже?</summary><p>Да. Скачай проект в JSON. Чтобы продолжить, снова загрузи исходный аудиофайл, затем загрузи JSON-проект. Само аудио в JSON не включается.</p></details>
+    <details><summary>Подойдёт ли для любой версии After Effects?</summary><p>Экспорт создаёт обычный JSX с вызовами стандартного API маркеров композиции. Совместимость зависит от конкретной версии и конфигурации After Effects; при ошибке нужно проверить версию и точный текст сообщения.</p></details>
+    <details><summary>Почему BeatMovo пишет, что композиция не открыта?</summary><p>Открой композицию двойным щелчком в панели Project, затем щёлкни внутри её панели Timeline и повтори запуск через File → Scripts → Run Script File. Подробная инструкция для Windows находится в разделе «After Effects».</p></details>
+  </div>
+</section>
+<section class="section">
+  <div class="section-head"><div class="eyebrow">ABOUT BEATMOVO</div><h2>Онлайн-анализатор битов для видеомонтажа</h2></div>
+  <div class="seo-copy">
+    <p>BeatMovo — браузерный инструмент для определения темпа музыки, подготовки ритмических маркеров и передачи разметки в Adobe After Effects. Он помогает видеомонтажёрам и авторам коротких роликов быстрее начать синхронизацию монтажа с музыкой.</p>
+    <h3>Как определить BPM онлайн</h3><p>Загрузи аудиофайл, запусти автоматический анализ и посмотри примерный BPM. Если оценка темпа не совпадает с музыкой, введи BPM вручную или используй Tap Tempo. После этого создай ритмическую сетку с нужной плотностью маркеров.</p>
+    <h3>Как поставить маркеры на музыку</h3><p>Маркеры отображаются поверх waveform. Их можно добавлять кликом по свободному месту, перемещать перетаскиванием и удалять. Масштаб помогает точнее работать с небольшими фрагментами, а сдвиг всей разметки позволяет быстро поправить общий offset.</p>
+    <h3>Как экспортировать биты в After Effects</h3><p>После проверки разметки скачай JSX-файл. Открой композицию в After Effects и запусти файл через File → Scripts → Run Script File. BeatMovo создаёт маркеры композиции; для других редакторов могут потребоваться отдельные форматы экспорта.</p>
+  </div>
+</section>
+<footer class="footer"><strong>BEATMOVO</strong> · Move with every beat.<div class="footer-links"><a href="#editor">Открыть редактор</a><a href="#guide">Обучение</a><a href="#faq">Вопросы</a></div><div>Beta 0.6 · Аудио анализируется локально в браузере.</div><div style="margin-top:5px">BeatMovo не связан с Adobe. Adobe After Effects является товарным знаком Adobe Inc.</div></footer>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const fileInput=$('audioFile'),drop=$('drop'),workspace=$('workspace'),player=$('player'),canvas=$('wave'),ctx=canvas.getContext('2d'),waveScroll=$('waveScroll');
+let audioBuffer=null,audioUrl=null,duration=0,peaks=[],markers=[],selectedMarker=null,dragMarker=null,nextMarkerId=1,bpm=0,zoom=1,tapTimes=[];
+function status(message){$('status').textContent=message}
+function fmtTime(seconds){if(!Number.isFinite(seconds))return '—';const m=Math.floor(seconds/60),s=Math.floor(seconds%60);return `${m}:${String(s).padStart(2,'0')}`}
+function fmtBpm(value){return Number.isFinite(value)&&value>0?`${value.toFixed(value%1?1:0)} BPM`:'— BPM'}
+function setBpm(value){if(!Number.isFinite(value)||value<50||value>220){status('BPM должен быть в диапазоне от 50 до 220.');return false}bpm=value;$('bpmInput').value=Number(value.toFixed(1));$('bpmReadout').textContent=fmtBpm(value);return true}
+function updateCanvasWidth(){const width=Math.max(320,waveScroll.clientWidth*zoom);canvas.style.width=`${width}px`;draw()}
+function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;const dpr=window.devicePixelRatio||1;const targetW=Math.round(w*dpr),targetH=Math.round(h*dpr);if(canvas.width!==targetW||canvas.height!==targetH){canvas.width=targetW;canvas.height=targetH}ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle='#09111e';ctx.fillRect(0,0,w,h);
+ if(peaks.length){const step=w/peaks.length;for(let i=0;i<peaks.length;i++){const height=Math.max(2,peaks[i]*(h*.82));ctx.fillStyle='#506989';ctx.fillRect(i*step,h/2-height/2,Math.max(1,step*.68),height)}}
+ if(duration>0){for(let s=0;s<=duration;s+=Math.max(5,Math.ceil(duration/8/5)*5)){const x=s/duration*w;ctx.strokeStyle='#1d2b40';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();ctx.fillStyle='#7e91ac';ctx.font='10px system-ui';ctx.fillText(fmtTime(s),x+3,h-5)}}
+ markers.forEach((marker,i)=>{const x=marker.t/duration*w;ctx.strokeStyle=marker===selectedMarker?'#fff':'#83b7ff';ctx.lineWidth=marker===selectedMarker?2.4:1.25;ctx.beginPath();ctx.moveTo(x,3);ctx.lineTo(x,h-3);ctx.stroke();ctx.fillStyle=marker===selectedMarker?'#fff':'#83b7ff';ctx.beginPath();ctx.arc(x,8,3.2,0,Math.PI*2);ctx.fill()});
+ if(player.currentTime>0&&duration>0){const x=player.currentTime/duration*w;ctx.strokeStyle='#ffd27b';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke()}}
+function sortMarkers(){markers.sort((a,b)=>a.t-b.t)}
+function refresh(){sortMarkers();$('markerCount').textContent=markers.length;draw();$('exportAE').disabled=!audioBuffer||!markers.length;$('deleteMarker').disabled=!selectedMarker}
+function makePeaks(buffer){const channel=buffer.getChannelData(0),count=1100,block=Math.max(1,Math.floor(channel.length/count)),values=[];for(let i=0;i<count;i++){let sum=0,n=0;const start=i*block,end=Math.min(channel.length,start+block);for(let j=start;j<end;j++){const v=channel[j];sum+=v*v;n++}values.push(Math.sqrt(sum/Math.max(1,n)))}const max=Math.max(...values,1e-7);return values.map(v=>v/max)}
+async function loadAudio(file){if(!file)return;if(!file.type.startsWith('audio/')&&!/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.name)){status('Похоже, это не аудиофайл. Выбери MP3, WAV или другой аудиоформат.');return}
+ try{status('Открываю и декодирую аудио в браузере…');const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)throw new Error('Web Audio API не поддерживается этим браузером.');const audioCtx=new AudioCtx();const raw=await file.arrayBuffer();const decoded=await audioCtx.decodeAudioData(raw);await audioCtx.close();audioBuffer=decoded;duration=decoded.duration;if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(file);player.src=audioUrl;$('fileName').textContent=file.name;$('duration').textContent=fmtTime(duration);peaks=makePeaks(decoded);markers=[];selectedMarker=null;dragMarker=null;bpm=0;$('bpmInput').value='';$('bpmReadout').textContent='— BPM';drop.classList.add('hidden');workspace.classList.remove('hidden');refresh();updateCanvasWidth();status('Трек готов. Запусти автоанализ или введи BPM вручную.')}catch(error){console.error(error);status(`Не удалось прочитать файл: ${error.message||'неизвестная ошибка'}. Попробуй другой аудиофайл или браузер.`)}}
+function buildGrid(tempo,showMessage=true){if(!audioBuffer){status('Сначала загрузи аудиофайл.');return}if(!setBpm(tempo))return;const step=60/bpm*Number($('density').value),created=[];for(let t=0;t<duration;t+=step){created.push({id:nextMarkerId++,t})}markers=created;selectedMarker=null;refresh();if(showMessage)status(`Создана сетка ${bpm.toFixed(1)} BPM · ${markers.length} маркеров. Прослушай трек и поправь разметку.`)}
+function analyze(){if(!audioBuffer){status('Сначала загрузи аудиофайл.');return}status('Анализирую ритм…');try{const sampleRate=audioBuffer.sampleRate,channel=audioBuffer.getChannelData(0),hop=Math.max(256,Math.floor(sampleRate*.01)),envelope=[];for(let start=0;start<channel.length;start+=hop){const end=Math.min(channel.length,start+hop);let sum=0;for(let j=start;j<end;j++){const v=channel[j];sum+=v*v}envelope.push(Math.sqrt(sum/Math.max(1,end-start)))}
+ const smooth=envelope.map((v,i)=>{let sum=0,count=0;for(let j=Math.max(0,i-3);j<=i;j++){sum+=envelope[j];count++}return sum/count});const novelty=smooth.map((v,i)=>Math.max(0,v-(smooth[i-2]||0)));const rate=sampleRate/hop,minLag=Math.floor(rate*60/180),maxLag=Math.ceil(rate*60/70),scores=[];
+ for(let lag=minLag;lag<=maxLag;lag++){let dot=0,aa=0,bb=0;for(let i=lag;i<novelty.length;i++){const a=novelty[i],b=novelty[i-lag];dot+=a*b;aa+=a*a;bb+=b*b}scores.push({lag,score:dot/Math.sqrt(Math.max(1e-12,aa*bb))})}scores.sort((a,b)=>b.score-a.score);const best=scores[0];if(!best||best.score<.005){status('Не удалось уверенно найти ритм. Попробуй Tap Tempo или введи BPM вручную.');return}
+ let chosen=best;for(const candidate of scores.slice(0,16)){if(Math.abs(candidate.lag-best.lag*2)<=2&&candidate.score>best.score*.78)chosen=candidate}const beatSeconds=chosen.lag/rate,tempo=60/beatSeconds;let bestPhase=0,bestPhaseScore=-1;for(let p=0;p<32;p++){const phase=p/32*beatSeconds;let score=0;for(let t=phase;t<duration;t+=beatSeconds){const center=Math.round(t*rate);for(let k=-2;k<=2;k++)score+=novelty[center+k]||0}if(score>bestPhaseScore){bestPhaseScore=score;bestPhase=phase}}
+ const interval=beatSeconds*Number($('density').value),created=[],radius=beatSeconds*.14;for(let t=bestPhase;t<duration;t+=interval){let target=t,maximum=-1;const low=Math.max(0,Math.floor((t-radius)*rate)),high=Math.min(novelty.length-1,Math.ceil((t+radius)*rate));for(let k=low;k<=high;k++){if(novelty[k]>maximum){maximum=novelty[k];target=k/rate}}created.push({id:nextMarkerId++,t:Math.max(0,Math.min(duration,target))})}
+ markers=created.filter((m,i,a)=>i===0||m.t-a[i-1].t>.08);selectedMarker=null;setBpm(tempo);refresh();status(`Оценка готова: примерно ${bpm.toFixed(1)} BPM · ${markers.length} маркеров. Это автоматическая оценка — проверь её на слух.`)
+ }catch(error){console.error(error);status('Во время анализа произошла ошибка. Попробуй WAV/MP3 или создай сетку через BPM.')}}
+function addMarker(time){if(!audioBuffer)return;const marker={id:nextMarkerId++,t:Math.max(0,Math.min(duration,time))};markers.push(marker);selectedMarker=marker;refresh()}
+function deleteSelected(){if(!selectedMarker)return;markers=markers.filter(m=>m!==selectedMarker);selectedMarker=null;refresh();status('Выбранный маркер удалён.')}
+function nearestMarker(clientX){const rect=canvas.getBoundingClientRect(),time=(clientX-rect.left)/rect.width*duration;let best=null,distance=Infinity;for(const m of markers){const d=Math.abs(m.t-time);if(d<distance){distance=d;best=m}}return distance<Math.max(.1,duration/rect.width*12)?best:null}
+function canvasX(e){const rect=canvas.getBoundingClientRect();return Math.max(0,Math.min(rect.width,e.clientX-rect.left))}
+canvas.addEventListener('pointerdown',e=>{if(!audioBuffer)return;const found=nearestMarker(e.clientX);if(found){selectedMarker=found;dragMarker=found;canvas.setPointerCapture(e.pointerId);refresh()}else{addMarker(canvasX(e)/canvas.clientWidth*duration)}});
+canvas.addEventListener('pointermove',e=>{if(!dragMarker)return;dragMarker.t=Math.max(0,Math.min(duration,canvasX(e)/canvas.clientWidth*duration));refresh()});
+canvas.addEventListener('pointerup',()=>{dragMarker=null});canvas.addEventListener('pointercancel',()=>{dragMarker=null});
+$('analyze').addEventListener('click',analyze);$('applyBpm').addEventListener('click',()=>buildGrid(Number($('bpmInput').value)));$('halfBpm').addEventListener('click',()=>{const value=Number($('bpmInput').value||bpm);if(setBpm(value/2))status(`Темп изменён на ${bpm.toFixed(1)} BPM. Нажми «Создать сетку», чтобы обновить маркеры.`)});$('doubleBpm').addEventListener('click',()=>{const value=Number($('bpmInput').value||bpm);if(setBpm(value*2))status(`Темп изменён на ${bpm.toFixed(1)} BPM. Нажми «Создать сетку», чтобы обновить маркеры.`)});
+$('tap').addEventListener('click',()=>{const now=performance.now();if(tapTimes.length&&now-tapTimes[tapTimes.length-1]>2200)tapTimes=[];tapTimes.push(now);if(tapTimes.length>9)tapTimes.shift();if(tapTimes.length>=4){const diffs=[];for(let i=1;i<tapTimes.length;i++)diffs.push(tapTimes[i]-tapTimes[i-1]);diffs.sort((a,b)=>a-b);const median=diffs[Math.floor(diffs.length/2)],value=60000/median;if(setBpm(value))$('tapInfo').textContent=`Tap Tempo: ${bpm.toFixed(1)} BPM · ${tapTimes.length} нажатий. Нажми «Создать сетку».`}else $('tapInfo').textContent=`Нажатий: ${tapTimes.length}/4 · продолжай нажимать в ритм.`});
+$('resetTap').addEventListener('click',()=>{tapTimes=[];$('tapInfo').textContent='Нажми 4–8 раз в ритм трека — BeatMovo рассчитает BPM.'});$('shiftMarkers').addEventListener('click',()=>{if(!markers.length){status('Сначала создай или добавь маркеры.');return}const shift=Number($('shiftMs').value);if(!Number.isFinite(shift)){status('Введи число миллисекунд.');return}const seconds=shift/1000;markers.forEach(m=>m.t=Math.max(0,Math.min(duration,m.t+seconds)));refresh();status(`Все маркеры сдвинуты на ${shift} мс.`)});
+$('addMarker').addEventListener('click',()=>addMarker(player.currentTime));$('deleteMarker').addEventListener('click',deleteSelected);$('clearMarkers').addEventListener('click',()=>{if(!markers.length)return;if(confirm('Удалить все маркеры?')){markers=[];selectedMarker=null;refresh();status('Все маркеры удалены.')}});
+document.addEventListener('keydown',e=>{if((e.key==='Delete'||e.key==='Backspace')&&!['INPUT','SELECT','TEXTAREA'].includes(document.activeElement.tagName))deleteSelected()});
+$('zoom').addEventListener('input',e=>{zoom=Number(e.target.value);$('zoomLabel').textContent=`${zoom}×`;updateCanvasWidth()});window.addEventListener('resize',updateCanvasWidth);player.addEventListener('timeupdate',draw);
+$('saveProject').addEventListener('click',()=>{if(!audioBuffer){status('Сначала загрузи аудио.');return}const data={format:'BeatMovoProject',version:1,audioFile:$('fileName').textContent,duration,bpm,markers:markers.map(m=>m.t),density:Number($('density').value),savedAt:new Date().toISOString()};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BeatMovo_Project.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);status('Проект сохранён в JSON. Аудиофайл хранится отдельно.')});
+$('loadProjectBtn').addEventListener('click',()=>{if(!audioBuffer){status('Сначала загрузи исходный аудиофайл, затем восстанови проект JSON.');return}$('projectFile').click()});$('projectFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(data.format!=='BeatMovoProject'||!Array.isArray(data.markers))throw new Error('Это не файл проекта BeatMovo.');const fileMismatch=!!(data.audioFile&&data.audioFile!==$('fileName').textContent);const durationMismatch=Number.isFinite(data.duration)&&Math.abs(data.duration-duration)>.75;if((fileMismatch||durationMismatch)&&!confirm('Название файла или длительность отличаются от сохранённого проекта. Убедись, что загружен тот же трек. Всё равно восстановить маркеры?'))return;markers=data.markers.filter(Number.isFinite).map(t=>({id:nextMarkerId++,t:Math.max(0,Math.min(duration,t))}));selectedMarker=null;if(Number.isFinite(data.bpm))setBpm(data.bpm);if([1,2,4].includes(Number(data.density)))$('density').value=String(data.density);refresh();status(`Загружено ${markers.length} маркеров из проекта. Проверь совпадение с аудио.`)}catch(error){status(`Не удалось загрузить проект: ${error.message}`)}finally{e.target.value=''}});
+$('exportAE').addEventListener('click',()=>{if(!markers.length||!audioBuffer)return;const sorted=[...markers].sort((a,b)=>a.t-b.t);const lines=sorted.map((m,i)=>`      var marker${i}=new MarkerValue("Beat ${i+1}");\n      markerProperty.setValueAtTime(${m.t.toFixed(5)},marker${i});`).join('\n');const jsx=`/* BeatMovo export — Composition Markers. Run inside After Effects. */\n(function(){\n  var comp=app.project.activeItem;\n  if(!comp || !(comp instanceof CompItem)){alert("BeatMovo: сначала открой композицию в After Effects.");return;}\n  app.beginUndoGroup("BeatMovo - Add Composition Markers");\n  try{\n    var markerProperty=comp.markerProperty;\n    if(!markerProperty){throw new Error("Не удалось получить markerProperty активной композиции.");}\n${lines}\n    alert("BeatMovo: добавлено ${sorted.length} маркеров.");\n  }catch(err){alert("BeatMovo error: "+err.toString());}\n  finally{app.endUndoGroup();}\n})();`;const blob=new Blob([jsx],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='BeatMovo_Markers.jsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);status('Скрипт BeatMovo_Markers.jsx скачан. Запусти его в After Effects через File → Scripts → Run Script File.')});
+fileInput.addEventListener('change',e=>{const selected=e.target.files[0];if(selected)loadAudio(selected);e.target.value=''});$('changeFile').addEventListener('click',()=>fileInput.click());drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag')});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');const f=e.dataTransfer.files[0];if(f)loadAudio(f)});
+</script>
+</body>
+</html>
